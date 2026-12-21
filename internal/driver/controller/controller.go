@@ -72,7 +72,7 @@ func (r *Reconciler) SetupWithManager(mgr manager.Manager) error {
 func (r *Reconciler) bundleForSecretOrConfigMap(ctx context.Context, obj client.Object) []reconcile.Request {
 	labels := obj.GetLabels()
 	if bundle, exists := labels[trustapi.BundleLabelKey]; exists {
-		return []reconcile.Request{{NamespacedName: client.ObjectKey{Name: bundle}}}
+		return []reconcile.Request{{Name: bundle}}
 	}
 
 	return nil
